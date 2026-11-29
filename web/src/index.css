@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+/*
+ * Theme tokens. Use them as Tailwind classes: bg-brand, text-ink-muted, rounded-card, etc.
+ * --color-brand is a variable so each business can apply its own colour at runtime
+ * (see applyBranding in src/lib/tenant.ts).
+ */
+@theme {
+  --color-brand: var(--tenant-brand, #c2410c); /*tenant brand allows businesses to have their own them*/
+  --color-brand-contrast: var(--tenant-brand-contrast, #ffffff);
+
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7f5f2;
+  --color-ink: #1c1917;
+  --color-ink-muted: #57534e;
+  --color-line: #e7e5e4;
+
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+
+  /* Order status colours (Accepted → Preparing → Ready → Collected) */
+  --color-status-received: #2563eb;
+  --color-status-preparing: #b45309;
+  --color-status-ready: #15803d;
+  --color-status-closed: #78716c;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1rem;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-surface-muted font-sans text-ink antialiased;
+  }
+}
