@@ -1,8 +1,23 @@
+import { mockMenu } from "../../data/mockmenu"
+import {CategorySection } from "../../components/menu/CategorySection"
+import { useState } from "react"
+import type { MenuItem } from "../../types/menu"
+import { ItemCustomisationModal } from "../../components/menu/ItemCustomisationModal"
+
+
 export function MenuPage() {
+  const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null)
   return (
-    <section>
-      <h1 className="text-2xl font-bold">Menu</h1>
-      <p className="mt-2 text-ink-muted">Week 2: categories, items and customising your bunny.</p>
-    </section>
+    <div>
+      {mockMenu.categories.map(category => (
+        <CategorySection key={category.id} category={category} onSelectItem={setSelectedItem}/>
+      ))}
+      {selectedItem && (
+        <ItemCustomisationModal
+        item = {selectedItem}
+        onClose={() => setSelectedItem(null)}
+        />
+      )}
+    </div>
   )
 }
