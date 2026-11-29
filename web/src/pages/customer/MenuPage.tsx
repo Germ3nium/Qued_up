@@ -14,7 +14,10 @@ export function MenuPage() {
       {mockMenu.categories.map(category => (
         <button
           key={category.id}
-          onClick={() => setActiveCategory(category.id)}
+          onClick={() =>{ setActiveCategory(category.id)
+          document.getElementById(category.id)?.scrollIntoView({
+            behavior: 'smooth'})
+          }}
           className= {`px-4 py-2 rounded-full font-medium ${activeCategory === category.id ? 'bg-red-600 text-white' : 'bg-white text-gray-600'}`}
         >
           {category.icon} {category.name}
